@@ -1,2 +1,3 @@
 [Documentation](/Documentation)
-- [Getting Started](/Getting-Started)
+[References](/References)
+[Contribute](/Contribute)
