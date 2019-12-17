@@ -1,3 +1,3 @@
-[Documentation](/Documentation)
-[References](/References)
-[Contribute](/Contribute)
+* [Documentation](/Documentation)
+* [References](/References)
+* [Contribute](/Contribute)
