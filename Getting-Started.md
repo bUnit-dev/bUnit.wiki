@@ -20,7 +20,9 @@ dotnet new razortest -o MyComponentTests
 
 ## Basics of Blazor component testing
 
-To test a component, it must first be rendered. This library allows you to render components through the `ITestContext` type in C#-based tests or through the `IRazorTestContext` in Razor-based tests and Snapshot tests. The result of a rendering is either a `IRenderedComponent<TComponent>`, where `TComponent` is the type of the rendered component, or a `IRenderedFragment`, when the type of component known or the rendered content is just markup.
+To test a component, it must first be rendered. This library allows you to render components through the `ITestContext` type in C#-based tests or through the `IRazorTestContext` in Razor-based tests and Snapshot tests.
+
+The result of a rendering is either a `IRenderedComponent<TComponent>`, where `TComponent` is the type of the rendered component, or a `IRenderedFragment`, when the type of component is unknown or the rendered content is just markup.
 
 We will look at each option in the following sub sections.
 
@@ -53,6 +55,8 @@ public class ComponentTest : ComponentTestFixture // implements the ITestContext
 }
 ```
 
+To learn more about rendering components in C#-based tests, including _passing parameters_ to the component being rendered, see the [C#-based testing](https://github.com/egil/razor-components-testing-library/wiki/C%23-based-testing) page.
+
 ### Rendering in Razor-based tests with `IRazorTestContext`
 
 The `IRazorTestContext` inherits from the `ITestContext` type, and exposes four extra methods for getting the component under test and any fragments defined inside the `<Fixture>` component, these are:
@@ -61,12 +65,15 @@ The `IRazorTestContext` inherits from the `ITestContext` type, and exposes four 
 // Gets (and renders) the markup/component defined in the
 // <Fixture><ComponentUnderTest>...<ComponentUnderTest/><Fixture/> element.
 IRenderedFragment GetComponentUnderTest()
+
 // Gets (and renders) the component of type TComponent defined in the
 // <Fixture><ComponentUnderTest>...<ComponentUnderTest/><Fixture/> element.
 IRenderedComponent<TComponent> GetComponentUnderTest<TComponent>()
+
 // Gets (and renders) the markup/component defined in the
 // <Fixture><Fragment id="some id">...<Fragment/><Fixture/> element.
 IRenderedFragment GetFragment(string? id = null)
+
 // Gets (and renders) the component of type TComponent defined in the
 // <Fixture><Fragment id="some id">...<Fragment/><Fixture/> element.
 IRenderedComponent<TComponent> GetFragment<TComponent>(string? id = null)
@@ -75,7 +82,7 @@ IRenderedComponent<TComponent> GetFragment<TComponent>(string? id = null)
 - If a `id` is not provided to the `GetFragment` method, the first declared `<Fragment>` is returned.
 - For the non-generic overloads, the return type is `IRenderedFragment`, which `IRenderedComponent<TComponent>` derives from. A `IRenderedFragment` does not allow you to re-render or provide a rendered component with new parameters, whereas the `IRenderedComponent<TComponent>` does. This is covered in more detail in the [Working with rendered components and fragments](#working-with-rendered-components-and-fragments) section below.
 
-For example (see the [Razor-based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing) page for more details on the `<Fixture>` component):
+For example:
 
 ```csharp
 <Fixture Test="Test1">
@@ -111,4 +118,8 @@ For example (see the [Razor-based testing](https://github.com/egil/razor-compone
 }
 ```
 
+To learn more about rendering components in Razor-based tests, including more details on the `<Fixture>` component, see the [Razor-based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing) page.
+
 ## Working with rendered components and fragments
+
+## Semantic HTML markup comparison
