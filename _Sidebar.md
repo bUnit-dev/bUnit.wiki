@@ -1,4 +1,6 @@
 - [Documentation](https://github.com/egil/razor-components-testing-library/wiki/Documentation)  
   - [Getting Started](https://github.com/egil/razor-components-testing-library/wiki/Getting-Started)
+  - [C#-based testing](https://github.com/egil/razor-components-testing-library/wiki/C%23-based-testing)
+  - [Razor-based testing (experimental)](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing)
 - [References](https://github.com/egil/razor-components-testing-library/wiki/References)
 - [Contribute](https://github.com/egil/razor-components-testing-library/wiki/Contribute)
