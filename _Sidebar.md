@@ -1,4 +1,4 @@
-- [Documentation](/Documentation)  
-  - [Getting Started](/Getting-Started)
-- [References](/References)
-- [Contribute](/Contribute)
+- [Documentation](https://github.com/egil/razor-components-testing-library/wiki/Documentation)  
+  - [Getting Started](https://github.com/egil/razor-components-testing-library/wiki/Getting-Started)
+- [References](https://github.com/egil/razor-components-testing-library/wiki/References)
+- [Contribute](https://github.com/egil/razor-components-testing-library/wiki/Contribute)
