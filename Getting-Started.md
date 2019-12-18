@@ -2,9 +2,9 @@ Testing Blazor components is **_not_** the same as testing a regular class. It b
 
 The following sections will describe how to render a component during testing and how to access the result of the rendering for verification purposes.
 
-So before you start, take a few minutes to read the up on the basics below and hit the ground running.
+_So before you start, take a few minutes to read the rest of this page and hit the ground running._
 
-## Creating a new Blazor test project
+# Creating a new Blazor test project
 
 To create a project for testing you Blazor components, first install the [Razor Components Testing Project Template](https://www.nuget.org/packages/Razor.Components.Testing.Library.Template/) from NuGet, using this command:
 
@@ -18,17 +18,19 @@ Then to create a new project, use the following command:
 dotnet new razortest -o MyComponentTests
 ```
 
-## Basics of Blazor component testing
+# Basics of Blazor component testing
 
-To test a component, it must first be rendered. This library allows you to render components through the `ITestContext` type in C#-based tests or through the `IRazorTestContext` in Razor-based tests and Snapshot tests.
+To test a component, you have to first render it with parameters, cascading values, and services passed into it. Then, you need access to the components instance and the markup it has produced, so you can inspect both.
+
+This library allows you to render components through the `ITestContext` type in C#-based tests or through the `IRazorTestContext` in Razor-based tests.
 
 The result of a rendering is either a `IRenderedComponent<TComponent>`, where `TComponent` is the type of the rendered component, or a `IRenderedFragment`, when the type of component is unknown or the rendered content is just markup.
 
-We will look at each option in the following sub sections.
+In your tests, you use `IRenderedComponent` or `IRenderedFragment` to access and inspect the rendered markup and query it using CSS selectors. If you have an `IRenderedComponent<TComponent>`, you can also access the components instance and inspect that, and even trigger re-renders, with new parameters if needed.
 
-<!-- ![The test context interfaces](images/testcontext-diagram.png) -->
+In the following sections we will look at how this is done. Keep reading, you are almost ready to write your first test.
 
-### Rendering in C#-based tests with `ITestContext`
+## Rendering in C#-based tests with `ITestContext`
 
 In C#-based tests, an `ITestContext` is available as the `ComponentTestFixture` abstract base class, which implements the interface. The method to render a component is this:
 
@@ -57,7 +59,7 @@ public class ComponentTest : ComponentTestFixture // implements the ITestContext
 
 To learn more about rendering components in C#-based tests, including _passing parameters_ to the component being rendered, see the [C#-based testing](https://github.com/egil/razor-components-testing-library/wiki/C%23-based-testing) page.
 
-### Rendering in Razor-based tests with `IRazorTestContext`
+## Rendering in Razor-based tests with `IRazorTestContext`
 
 The `IRazorTestContext` inherits from the `ITestContext` type, and exposes four extra methods for getting the component under test and any fragments defined inside the `<Fixture>` component, these are:
 
