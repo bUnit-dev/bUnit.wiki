@@ -20,13 +20,13 @@ dotnet new razortest -o MyComponentTests
 
 # Basics of Blazor component testing
 
-To test a component, you have to first render it with parameters, cascading values, and services passed into it. Then, you need access to the components instance and the markup it has produced, so you can inspect both.
+To test a component, you have to first render it with parameters, cascading values, and services passed into it. Then, you need access to the component's instance and the markup it has produced, so you can inspect both.
 
 This library allows you to render components through the `ITestContext` type in C#-based tests or through the `IRazorTestContext` in Razor-based tests.
 
 The result of a rendering is either a `IRenderedComponent<TComponent>`, where `TComponent` is the type of the rendered component, or a `IRenderedFragment`, when the type of component is unknown or the rendered content is just markup.
 
-In your tests, you use `IRenderedComponent` or `IRenderedFragment` to access and inspect the rendered markup and query it using CSS selectors. If you have an `IRenderedComponent<TComponent>`, you can also access the components instance and inspect that, and even trigger re-renders, with new parameters if needed.
+In your tests, you use `IRenderedComponent` or `IRenderedFragment` to access and inspect the rendered markup and query it using CSS selectors. If you have an `IRenderedComponent<TComponent>`, you can also access the component's instance and inspect that, and even trigger re-renders, with new parameters if needed.
 
 In the following sections we will look at how this is done. Keep reading, you are almost ready to write your first test.
 
@@ -39,7 +39,7 @@ IRenderedComponent<TComponent> RenderComponent<TComponent>(params ComponentParam
 ```
 
 - `TComponent` is the type of component.
-- `ComponentParameter` represents a parameter that will be passed to the component during render.
+- `ComponentParameter[] parameters` represents a parameters that will be passed to the component during render.
 - `IRenderedComponent<TComponent>` is the representation of the rendered component. Accessing the rendered component and its output is covered below in the [Working with rendered components and fragments](#working-with-rendered-components-and-fragments) section below.
 
 For example:
@@ -81,7 +81,7 @@ IRenderedFragment GetFragment(string? id = null)
 IRenderedComponent<TComponent> GetFragment<TComponent>(string? id = null)
 ```
 
-- If a `id` is not provided to the `GetFragment` method, the first declared `<Fragment>` is returned.
+- If an `id` is not provided to the `GetFragment` method, the first declared `<Fragment>` is returned.
 - For the non-generic overloads, the return type is `IRenderedFragment`, which `IRenderedComponent<TComponent>` derives from. A `IRenderedFragment` does not allow you to re-render or provide a rendered component with new parameters, whereas the `IRenderedComponent<TComponent>` does. This is covered in more detail in the [Working with rendered components and fragments](#working-with-rendered-components-and-fragments) section below.
 
 For example:
