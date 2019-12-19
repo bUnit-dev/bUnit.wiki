@@ -51,8 +51,10 @@ The diagram below shows the four interfaces, their relationships to each other, 
 
 This is the basics of how components and markup is rendered and afterword's accessed for verification and further inspection.
 
-Now it is time to pick a testing style, the links below will take you to a getting started guide of your choice. If you are unsure, go with _C# based testing_, as it is more stable. If you want a more Razor-native feel when declaring your tests, the _Razor based testing or Snapshot testing_ approach is worth a look. But be warned, the API is likely to change.
+Now it is time to pick a testing style, the links below will take you to a getting started guide of your choice:
 
-- [Getting started with C# based testing](https://github.com/egil/razor-components-testing-library/wiki/Getting-started-with-C#-based-testing)
-- [Getting started with Razor based testing](https://github.com/egil/razor-components-testing-library/wiki/Getting-started-with-razor-based-testing)
-- [Getting started with Snapshot testing](https://github.com/egil/razor-components-testing-library/wiki/Getting-started-with-snapshot-testing)
+- [Getting started with C# based testing](https://github.com/egil/razor-components-testing-library/wiki/C#-based-testing)
+- [Getting started with Razor based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing)
+- [Getting started with Snapshot testing](https://github.com/egil/razor-components-testing-library/wiki/Snapshot-testing)
+
+If you are unsure, go with _C# based testing_, as it is more stable and resembles the structure of normal unit tests. If you want a more Razor-native feel when declaring your tests, the _Razor based testing or Snapshot testing_ approach is worth a look. But be warned, the API is likely to change.
