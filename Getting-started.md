@@ -53,7 +53,7 @@ This is the basics of how components and markup is rendered and afterword's acce
 
 Now it is time to pick a testing style, the links below will take you to a getting started guide of your choice:
 
-- [Getting started with C# based testing](https://github.com/egil/razor-components-testing-library/wiki/C#-based-testing)
+- [Getting started with C# based testing](https://github.com/egil/razor-components-testing-library/wiki/C%23-based-testing)
 - [Getting started with Razor based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing)
 - [Getting started with Snapshot testing](https://github.com/egil/razor-components-testing-library/wiki/Snapshot-testing)
 
