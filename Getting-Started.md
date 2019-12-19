@@ -20,108 +20,39 @@ dotnet new razortest -o MyComponentTests
 
 # Basics of Blazor component testing
 
-To test a component, you have to first render it with parameters, cascading values, and services passed into it. Then, you need access to the component's instance and the markup it has produced, so you can inspect both.
+To test a component, you first have to render it with parameters, cascading values, and services passed into it. Then, you need access to the component's instance and the markup it has produced, so you can inspect and interact with both.
 
-This library allows you to render components through the `ITestContext` type in C#-based tests or through the `IRazorTestContext` in Razor-based tests.
+There are three different ways of doing this in the library:
 
-The result of a rendering is either a `IRenderedComponent<TComponent>`, where `TComponent` is the type of the rendered component, or a `IRenderedFragment`, when the type of component is unknown or the rendered content is just markup.
+1. **C# based tests**  
+   With C# based tests, you write all your testing logic in C# files, i.e. like regular unit tests.
+2. **Razor based tests _(EXPERIMENTAL FEATURE)_**  
+   With Razor based tests, you write tests in `.razor` files, which allows you to declare, in Razor syntax, the component under test and other markup fragments you need. You still write your assertions via C# in the .razor file, inside `@code {...}` blocks.
+3. **Snapshot tests _(EXPERIMENTAL FEATURE)_**  
+   Snapshot tests are written in `.razor` files. A test contains a definition of an input markup/component and the expected output markup. The library will then automatically perform an semantic HTML comparison. Very little C# is needed in this, usually only to configure services.
 
-In your tests, you use `IRenderedComponent` or `IRenderedFragment` to access and inspect the rendered markup and query it using CSS selectors. If you have an `IRenderedComponent<TComponent>`, you can also access the component's instance and inspect that, and even trigger re-renders, with new parameters if needed.
+In _Snapshot testing_, the rendering and verification is automatic.
 
-In the following sections we will look at how this is done. Keep reading, you are almost ready to write your first test.
+For _C# based tests_ and _Razor based tests_, we have the following concepts to help us render our components and markup fragments:
 
-## Rendering in C#-based tests with `ITestContext`
+- `ITestContext` for rendering using the RenderComponent method. The test context also allows you to configure services that should be available during rendering of components.
+- `IRazorTestContext` which extends `ITestContext` with methods for getting the declared components under test and any (markup) fragments.
 
-In C#-based tests, an `ITestContext` is available as the `ComponentTestFixture` abstract base class, which implements the interface. The method to render a component is this:
+And the following concepts to help us access the rendered markup and component:
 
-```csharp
-IRenderedComponent<TComponent> RenderComponent<TComponent>(params ComponentParameter[] parameters)
-```
+- `IRenderedFragment` has query methods (`Find` and `FindAll`) for querying the rendered markup using CSS selectors. It also provides access to the raw markup via the `GetMarkup` method and to a DOM tree representation of the rendered markup via the `GetNodes` method. The library also provides extension methods attached to `elements` in the DOM tree, that allow you to trigger attached Razor event handlers, e.g. an `@onclick` event handler on a `<button @onclick="...">`.  
+  The DOM tree implementation is provided by the [AngleSharp](https://anglesharp.github.io/) library, which provides a full HTML5 compatible implementation of DOM APIs.
 
-- `TComponent` is the type of component.
-- `ComponentParameter[] parameters` represents a parameters that will be passed to the component during render.
-- `IRenderedComponent<TComponent>` is the representation of the rendered component. Accessing the rendered component and its output is covered below in the [Working with rendered components and fragments](#working-with-rendered-components-and-fragments) section below.
+- `IRenderedComponent<TComponent>` which extends `IRenderedFragment` with methods for rendering the component again, possible passing in new parameters to it, and a property for accessing the instance of the component.
 
-For example:
+The diagram below shows the four interfaces, their relationships to each other, and available methods.
 
-```csharp
-public class ComponentTest : ComponentTestFixture // implements the ITestContext interface
-{
-  [Fact]
-  public void Test1()
-  {
-    // Renders a MyComponent component and assigns the result to
-    // a cut variable. CUT is short for Component Under Test.
-    IRenderedComponent<MyComponent> cut = RenderComponent<MyComponent>();
-  }
-}
-```
+![Test context and rendered fragment/component diagram](images/test-context-rendered-fragment-diagram.png)
 
-To learn more about rendering components in C#-based tests, including _passing parameters_ to the component being rendered, see the [C#-based testing](https://github.com/egil/razor-components-testing-library/wiki/C%23-based-testing) page.
+This is the basics of how components and markup is rendered and afterword's accessed for verification and further inspection.
 
-## Rendering in Razor-based tests with `IRazorTestContext`
+Now it is time to pick a testing style, the links below will take you to a getting started guide of your choice. If you are unsure, go with _C# based testing_, as it is more stable. If you want a more Razor-native feel when declaring your tests, the _Razor based testing or Snapshot testing_ approach is worth a look. But be warned, the API is likely to change.
 
-The `IRazorTestContext` inherits from the `ITestContext` type, and exposes four extra methods for getting the component under test and any fragments defined inside the `<Fixture>` component, these are:
-
-```csharp
-// Gets (and renders) the markup/component defined in the
-// <Fixture><ComponentUnderTest>...<ComponentUnderTest/><Fixture/> element.
-IRenderedFragment GetComponentUnderTest()
-
-// Gets (and renders) the component of type TComponent defined in the
-// <Fixture><ComponentUnderTest>...<ComponentUnderTest/><Fixture/> element.
-IRenderedComponent<TComponent> GetComponentUnderTest<TComponent>()
-
-// Gets (and renders) the markup/component defined in the
-// <Fixture><Fragment id="some id">...<Fragment/><Fixture/> element.
-IRenderedFragment GetFragment(string? id = null)
-
-// Gets (and renders) the component of type TComponent defined in the
-// <Fixture><Fragment id="some id">...<Fragment/><Fixture/> element.
-IRenderedComponent<TComponent> GetFragment<TComponent>(string? id = null)
-```
-
-- If an `id` is not provided to the `GetFragment` method, the first declared `<Fragment>` is returned.
-- For the non-generic overloads, the return type is `IRenderedFragment`, which `IRenderedComponent<TComponent>` derives from. A `IRenderedFragment` does not allow you to re-render or provide a rendered component with new parameters, whereas the `IRenderedComponent<TComponent>` does. This is covered in more detail in the [Working with rendered components and fragments](#working-with-rendered-components-and-fragments) section below.
-
-For example:
-
-```csharp
-<Fixture Test="Test1">
-  <ComponentUnderTest>
-    <MyComponent />
-  </ComponentUnderTest>
-  <Fragment id="first">
-    <h1>First Fragment</h1>
-  </Fragment>
-  <Fragment id="second">
-    <MyOtherComponent />
-  </Fragment>
-</Fixture>
-@code {
-  void Test1(IRazorTestContext context)
-  {
-    // Renders a MyComponent component and assigns the result to
-    // a cut variable. CUT is short for Component Under Test.
-    IRenderedComponent<MyComponent> cut = context.GetComponentUnderTest<MyComponent>();
-
-    // Renders the markup in the "first" fragment by calling GetFragment without an id.
-    IRenderedFragment firstFragment = context.GetFragment();
-
-    // Renders the markup in the "first" fragment by calling GetFragment with an id.
-    IRenderedFragment alsoFirstFragment = context.GetFragment("first");
-
-    // Both first fragments refers to the same instance.
-    Assert.Equal(firstFragment, alsoFirstFragment);
-
-    // Renders a MyOtherComponent component defined in the second fragment.
-    IRenderedComponent<MyOtherComponent> myOtherComponent = context.GetFragment<MyOtherComponent>("second");
-  }
-}
-```
-
-To learn more about rendering components in Razor-based tests, including more details on the `<Fixture>` component, see the [Razor-based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing) page.
-
-## Working with rendered components and fragments
-
-## Semantic HTML markup comparison
+- [Getting started with C# based testing](https://github.com/egil/razor-components-testing-library/wiki/Getting-started-with-C#-based-testing)
+- [Getting started with Razor based testing](https://github.com/egil/razor-components-testing-library/wiki/Getting-started-with-razor-based-testing)
+- [Getting started with Snapshot testing](https://github.com/egil/razor-components-testing-library/wiki/Getting-started-with-snapshot-testing)
