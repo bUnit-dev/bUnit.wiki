@@ -13,7 +13,7 @@ On this page we will go through how the comparison works, and what options you h
 
 # Why semantic comparison is needed for stable tests
 
-Just performing string comparison of two strings containing HTML markup can break quite easily, _even_ if the two markup strings are semantically equivalent. Some changes that can cause a regular string to fail are:
+Just performing string comparison of two strings containing HTML markup can break quite easily, _even_ if the two markup strings are semantically equivalent. Some changes that can cause a regular string comparison to fail are:
 
 - Formatting of markup, e.g. with extra line breaks or indentions, changes to insignificant whitespace.
 - Reordering of attributes. The order of attributes does not matter.
