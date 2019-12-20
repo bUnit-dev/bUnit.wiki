@@ -1,4 +1,4 @@
-- [Getting started](https://github.com/egil/razor-components-testing-library/wiki/Getting-Started)
+- [Getting started](https://github.com/egil/razor-components-testing-library/wiki/Getting-Started)  
 - [C# based testing](https://github.com/egil/razor-components-testing-library/wiki/C%23-based-testing)
 - [Razor based testing (experimental)](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing)
 - [References](https://github.com/egil/razor-components-testing-library/wiki/References)
