@@ -29,11 +29,15 @@ For example:
 ```cshtml
 @inherits TestComponentBase
 
-<SnapshotTest> ... </SnapshotTest>
+<SnapshotTest Description="Test 1">
+  <TestInput>...</<TestInput>
+  <ExpectedOutput>...</ExpectedOutput>
+</SnapshotTest>
 
-<SnapshotTest> ... </SnapshotTest>
-
-<SnapshotTest> ... </SnapshotTest>
+<SnapshotTest Description="Test 2">
+  <TestInput>...</<TestInput>
+  <ExpectedOutput>...</ExpectedOutput>
+</SnapshotTest>
 ```
 
 # Defining snapshot test cases
