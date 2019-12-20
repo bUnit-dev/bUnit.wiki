@@ -36,14 +36,15 @@ In _Snapshot testing_, the rendering and verification is automatic.
 For _C# based tests_ and _Razor based tests_, we have the following concepts to help us render our components and markup fragments:
 
 - `ITestContext` for rendering using the RenderComponent method. The test context also allows you to configure services that should be available during rendering of components.
-- `IRazorTestContext` which extends `ITestContext` with methods for getting the declared components under test and any (markup) fragments.
+- `IRazorTestContext` extends `ITestContext` with methods for getting the declared components under test and any (markup) fragments in Razor based tests.
 
 And the following concepts to help us access the rendered markup and component:
 
-- `IRenderedFragment` has query methods (`Find` and `FindAll`) for querying the rendered markup using CSS selectors. It also provides access to the raw markup via the `GetMarkup` method and to a DOM tree representation of the rendered markup via the `GetNodes` method. The library also provides extension methods attached to `elements` in the DOM tree, that allow you to trigger attached Razor event handlers, e.g. an `@onclick` event handler on a `<button @onclick="...">`.  
-  The DOM tree implementation is provided by the [AngleSharp](https://anglesharp.github.io/) library, which provides a full HTML5 compatible implementation of DOM APIs.
+- `IRenderedFragment` is returned when a fragment is rendered. It has query methods (`Find` and `FindAll`) for querying the rendered markup using CSS selectors. It also provides access to the raw markup via the `GetMarkup` method and to a DOM tree representation of the rendered markup via the `GetNodes` method. The library also provides extension methods attached to `elements` in the DOM tree, that allow you to trigger attached Razor event handlers, e.g. an `@onclick` event handler on a `<button @onclick="...">`.
 
-- `IRenderedComponent<TComponent>` which extends `IRenderedFragment` with methods for rendering the component again, possible passing in new parameters to it, and a property for accessing the instance of the component.
+  _NOTE:_ The DOM tree implementation is provided by the [AngleSharp](https://anglesharp.github.io/) library, which provides a full HTML5 compatible implementation of DOM APIs. That means you can use all the DOM APIs you know from the browser to inspect the rendered nodes.
+
+- `IRenderedComponent<TComponent>` extends `IRenderedFragment` with methods for rendering a component again with new parameters if needed, and a property for accessing the instance of the component.
 
 The diagram below shows the four interfaces, their relationships to each other, and available methods.
 
@@ -51,10 +52,12 @@ The diagram below shows the four interfaces, their relationships to each other, 
 
 This is the basics of how components and markup is rendered and afterword's accessed for verification and further inspection.
 
-Now it is time to pick a testing style, the links below will take you to a getting started guide of your choice:
+Now it is time to pick a testing style, the links below will take you to a getting guide of your choice:
 
-- [Getting started with C# based testing](https://github.com/egil/razor-components-testing-library/wiki/C%23-based-testing)
-- [Getting started with Razor based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing)
-- [Getting started with Snapshot testing](https://github.com/egil/razor-components-testing-library/wiki/Snapshot-testing)
+- [C# based testing](https://github.com/egil/razor-components-testing-library/wiki/C%23-based-testing)
+- [Razor based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing)
+- [Snapshot testing](https://github.com/egil/razor-components-testing-library/wiki/Snapshot-testing)
 
-If you are unsure, go with _C# based testing_, as it is more stable and resembles the structure of normal unit tests. If you want a more Razor-native feel when declaring your tests, the _Razor based testing or Snapshot testing_ approach is worth a look. But be warned, the API is likely to change.
+If you are unsure, go with _C# based testing_, as it is more stable and resembles the structure of normal unit tests.
+
+If you want a more Razor-native feel when declaring your tests, the _Razor based testing or Snapshot testing_ approach is worth a look. But be warned, the API is likely to change.
