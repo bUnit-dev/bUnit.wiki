@@ -9,6 +9,7 @@ On this page we will go through how the comparison works, and what options you h
 - [Why semantic comparison is needed for stable tests](#why-semantic-comparison-is-needed-for-stable-tests)
 - [Customizing the comparison process](#customizing-the-comparison-process)
 - [Verifying output from components](#verifying-output-from-components)
+- [Different ways of getting the differences](#different-ways-of-getting-the-differences)
 
 # Why semantic comparison is needed for stable tests
 
