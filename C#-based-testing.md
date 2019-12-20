@@ -6,12 +6,19 @@ Before you get started, make sure you have read the [Getting started](https://gi
 
 **NOTE:** _Working with and asserting against the rendered component and its output is covered on the [Working with rendered components and fragments](https://github.com/egil/razor-components-testing-library/wiki/Working-with-rendered-components-and-fragments) page._
 
-This page has the following content:
+**Content:**
 
 - [Creating an new test class](#creating-an-new-test-class)
 - [Rendering components during tests](#rendering-components-during-tests)
-  - [Passing parameters and services to components during render](#passing-parameters-and-services-to-components-during-render)
-  - [Registering and injecting services into components during render](#registering-and-injecting-services-into-components-during-render)
+- [Passing parameters and services to components during render](#passing-parameters-to-components-during-render)
+- [Registering and injecting services into components during render](#registering-and-injecting-services-into-components-during-render)
+
+**Further reading:**
+
+- [Working with rendered components and fragments](https://github.com/egil/razor-components-testing-library/wiki/Working-with-rendered-components-and-fragments)
+- [Semantic HTML markup comparison](https://github.com/egil/razor-components-testing-library/wiki/Semantic-html-markup-comparison)
+- [Mocking JsRuntime](https://github.com/egil/razor-components-testing-library/wiki/Mocking-JsRuntime)
+- [C# test examples](https://github.com/egil/razor-components-testing-library/wiki/C%23-test-examples)
 
 # Creating an new test class
 
@@ -173,3 +180,11 @@ public class ComponentTest : ComponentTestFixture // implements the ITestContext
 ```
 
 See the page [Mocking JsRuntime](https://github.com/egil/razor-components-testing-library/wiki/Mocking-JsRuntime) for more details mock.
+
+## Further reading
+
+To learn how to work with and assert against `IRenderedComponent`s visit the related pages:
+
+- [Working with rendered components and fragments](https://github.com/egil/razor-components-testing-library/wiki/Working-with-rendered-components-and-fragments)
+- [Semantic HTML markup comparison](https://github.com/egil/razor-components-testing-library/wiki/Semantic-html-markup-comparison)
+- [Mocking JsRuntime](https://github.com/egil/razor-components-testing-library/wiki/Mocking-JsRuntime)
