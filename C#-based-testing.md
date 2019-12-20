@@ -2,9 +2,9 @@ This pages documents how to do Blazor/Razor component testing using just C#.
 
 Before you get started, make sure you have read the [Getting started](https://github.com/egil/razor-components-testing-library/wiki/Getting-Started) page and in particular the [Basics of Blazor component testing](https://github.com/egil/razor-components-testing-library/wiki/Getting-Started#basics-of-blazor-component-testing) section. It wont take long, and it will ensure you get a good start at component testing.
 
-**NOTE:** _You are currently required to write your tests using the xUnit framework. If popular demand requires it, this library can be made test framework independent in the future._
+> **NOTE:** _You are currently required to write your tests using the xUnit framework. If popular demand requires it, this library can be made test framework independent in the future._
 
-**NOTE:** _Working with and asserting against the rendered component and its output is covered on the [Working with rendered components and fragments](https://github.com/egil/razor-components-testing-library/wiki/Working-with-rendered-components-and-fragments) page._
+> **TIP:** _Working with and asserting against the rendered component and its output is covered on the [Working with rendered components and fragments](https://github.com/egil/razor-components-testing-library/wiki/Working-with-rendered-components-and-fragments) page._
 
 **Content:**
 

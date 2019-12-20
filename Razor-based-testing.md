@@ -6,7 +6,9 @@ Before you get started, make sure you have read the [Getting started](https://gi
 >
 > - The xUnit test runner can detect and execute tests in Razor test components, but is not able to distinguish the individual `<Fixture>`'s from each other. They are all executed together, one at the time. The solution is planned, see the [related issue](https://github.com/egil/razor-components-testing-library/issues/4) for details.
 > - If you are using `Shouldly`, the overload resolution can end up picking the `ShouldBe()` extension method from `Shouldly` instead of the `ShouldBe()` extension method from this library, when we want to verify rendered HTML. This is not a problem in C# only tests, so I am currently investigating why the generated Razor C# code picks a different overload.
-> - Go to the [Contribute](https://github.com/egil/razor-components-testing-library/wiki/Contribute) page for info on how to provide feedback and suggestions.\_
+> - Go to the [Contribute](https://github.com/egil/razor-components-testing-library/wiki/Contribute) page for info on how to provide feedback and suggestions.
+
+> **TIP:** Working with and asserting against the rendered component and its output is covered on the [Working with rendered components and fragments](https://github.com/egil/razor-components-testing-library/wiki/Working-with-rendered-components-and-fragments) page.
 
 **Content:**
 
