@@ -172,4 +172,12 @@ In a Snapshot test, the example looks like this:
 
 # Different ways of getting the differences
 
-This section is coming soon. For now, see examples in
+This section is coming soon. For now, see examples on the [C# test examples](https://github.com/egil/razor-components-testing-library/wiki/C%23-test-examples) page where the methods are demonstrated. Look for examples using these methods:
+
+- `CompareTo`
+- `GetChangesSinceFirstRender`
+- `TakeSnapshot` and `GetChangesSinceSnapshot`
+- `ShouldHaveSingleTextChange`
+- `ShouldHaveSingleChange`
+- `ShouldBeAddition`
+- `ShouldBeRemoval`
