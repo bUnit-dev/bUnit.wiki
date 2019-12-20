@@ -9,6 +9,7 @@ Before you get started, make sure you have read the [Getting started](https://gi
 **Content:**
 
 - [Creating an new test class](#creating-an-new-test-class)
+- [Executing test cases](#executing-test-cases)
 - [Rendering components during tests](#rendering-components-during-tests)
 - [Passing parameters and services to components during render](#passing-parameters-to-components-during-render)
 - [Registering and injecting services into components during render](#registering-and-injecting-services-into-components-during-render)
@@ -41,6 +42,10 @@ public class MyComponentTest : ComponentTestFixture
 ```
 
 The `ComponentTestFixture` contains all the logic for rendering components and correctly dispose of renderers, components, and HTML parsers after each test.
+
+# Executing test cases
+
+Since Blazor component tests are just regular xUnit test/facts, you execute them in exactly the same way as you would normal tests, i.e. by running `dotnet test` from the console or running the tests through the Test Explorer in Visual Studio.
 
 # Rendering components during tests
 

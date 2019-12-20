@@ -14,6 +14,7 @@ Before you get started, make sure you have read the [Getting started](https://gi
 
 - [Creating a new Razor test component](#creating-a-new-Razor-test-component)
 - [Defining tests/fixtures in test components](#defining-tests-fixtures-in-test-components)
+- [Executing test cases](#executing-test-cases)
 
 **Further reading:**
 
@@ -141,3 +142,9 @@ The code above works as follows:
 - Inside the `Test` methods you can do all the things you can in C#-based tests, e.g. assert against the CUT. The only difference is that some methods such as `TakeSnapshot()` is not available on the local scope, but through the `IRazorTestContext` object passed to each Test method.
 
 To learn more about rendering components in Razor-based tests, including more details on the `<Fixture>` component, see the [Razor-based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing) page.
+
+# Executing test cases
+
+Since Blazor test component use xUnit under the hood as a test runner, you execute your tests them in exactly the same way as you would normal xUnit unit tests, i.e. by running `dotnet test` from the console or running the tests through the Test Explorer in Visual Studio.
+
+Do note the current limitations mentioned at the top of the page.
