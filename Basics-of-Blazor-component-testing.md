@@ -29,13 +29,3 @@ The diagram below shows the four interfaces, their relationships to each other, 
 ![Test context and rendered fragment/component diagram](images/test-context-rendered-fragment-diagram.png)
 
 This is the basics of how components and markup is rendered and afterword's accessed for verification and further inspection.
-
-Now it is time to pick a testing style, the links below will take you to a getting guide of your choice:
-
-- [C# based testing](https://github.com/egil/razor-components-testing-library/wiki/C%23-based-testing)
-- [Razor based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing)
-- [Snapshot testing](https://github.com/egil/razor-components-testing-library/wiki/Snapshot-testing)
-
-If you are unsure, go with _C# based testing_, as it is more stable and resembles the structure of normal unit tests.
-
-If you want a more Razor-native feel when declaring your tests, the _Razor based testing or Snapshot testing_ approach is worth a look. But be warned, the API is likely to change.
