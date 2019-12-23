@@ -5,6 +5,8 @@ Before you start writing your first test, it is highly recommended that you go r
 **Table of contents:**
 
 - [Getting started](https://github.com/egil/razor-components-testing-library/wiki/Getting-Started)
+  - [Basics of Blazor component testing](https://github.com/egil/razor-components-testing-library/wiki/Basics-of-Blazor-component-testing)
+  - [Creating a new test project](https://github.com/egil/razor-components-testing-library/wiki/Creating-a-new-test-project)
 - [C# based testing](https://github.com/egil/razor-components-testing-library/wiki/C%23-based-testing)
   - [C# test examples](https://github.com/egil/razor-components-testing-library/wiki/C%23-test-examples)
 - [Razor based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing)
