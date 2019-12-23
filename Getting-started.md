@@ -2,8 +2,8 @@ Testing Blazor components is **_not_** the same as testing a regular class. It b
 
 Thus, for first time Blazor component testers, the recommended reading is (5-10 minutes):
 
-- [Basics of Blazor component testing](#)
-- [Creating a new test project](#)
+- [Basics of Blazor component testing](https://github.com/egil/razor-components-testing-library/wiki/Basics-of-Blazor-component-testing)
+- [Creating a new test project](https://github.com/egil/razor-components-testing-library/wiki/Creating-a-new-test-project)
 
 After you know the basics, pick one of the following testing styles to start with:
 
