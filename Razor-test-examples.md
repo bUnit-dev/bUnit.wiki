@@ -17,9 +17,9 @@ Here is a few examples that demonstrate how Razor test components can be used. M
     </ComponentUnderTest>
 </Fixture>
 @code {
-    void ThemedButtonUsesNamedCascadingValue(IRazorTestContext context)
+    void ThemedButtonUsesNamedCascadingValue()
     {
-        var cut = context.GetComponentUnderTest();
+        var cut = GetComponentUnderTest();
 
         var elm = cut.Find("div");
         elm.ClassList.ShouldContain("FOO");
@@ -40,13 +40,13 @@ This example shows how [ThemedElement.razor](../sample/src/Components/ThemedElem
     <Fragment><h1>Foo bar button</h1></Fragment>
 </Fixture>
 @code {
-    void MarkupPassedViaChildContent(IRazorTestContext context)
+    void MarkupPassedViaChildContent()
     {
-        var expectedChildContent = context.GetFragment();
+        var expectedChildContent = GetFragment();
 
-        var cut = context.GetComponentUnderTest();
+        var cut = GetComponentUnderTest();
 
-        cut.Find("button").ChildNodes.ShouldBe(expectedChildContent);
+        cut.Find("button").ChildNodes.MarkupMatches(expectedChildContent);
     }
 }
 ```
@@ -85,21 +85,21 @@ Lets look at a more complex example, a test of the [TodoList.razor](../sample/sr
 @code {
     Todo[] TestItems { get; } = new[] { new Todo { Id = 42 } };
 
-    void EmptyTodoList(IRazorTestContext context)
+    void EmptyTodoList()
     {
         // Act - get the CUT
-        var cut = context.GetComponentUnderTest<TodoList>();
+        var cut = GetComponentUnderTest<TodoList>();
 
         // Assert - get the expected initial rendered HTML from the fragment
         // and use it to verify the initial rendered HTML
-        var expectedInitialRender = context.GetFragment("EmptyTodoListRender");
-        cut.ShouldBe(expectedInitialRender);
+        var expectedInitialRender = GetFragment("EmptyTodoListRender");
+        cut.MarkupMatches(expectedInitialRender);
     }
 
-    void SettingLabel(IRazorTestContext context)
+    void SettingLabel()
     {
         // Arrange - get the CUT
-        var cut = context.GetComponentUnderTest<TodoList>();
+        var cut = GetComponentUnderTest<TodoList>();
 
         // Act - update label
         cut.SetParametersAndRender((nameof(TodoList.Label), "LABEL"));
@@ -111,18 +111,18 @@ Lets look at a more complex example, a test of the [TodoList.razor](../sample/sr
         );
     }
 
-    void TaskListRendersItemsUsingItemTemplate(IRazorTestContext context)
+    void TaskListRendersItemsUsingItemTemplate()
     {
         // Arrange - get the cut and take a snapshot of the current render tree output
-        var cut = context.GetComponentUnderTest<TodoList>();
-        cut.TakeSnapshot();
+        var cut = GetComponentUnderTest<TodoList>();
+        cut.SaveSnapshot();
 
         // Act - assign test todo items to the CUT
         cut.SetParametersAndRender((nameof(TodoList.Items), TestItems));
 
         // Assert - get the diffs since the snapshot and compare to the expected.
         var diffs = cut.GetChangesSinceSnapshot();
-        var expected = context.GetFragment("TodoItemRender");
+        var expected = GetFragment("TodoItemRender");
         diffs.ShouldHaveSingleChange().ShouldBeAddition(expected);
     }
 }
@@ -160,15 +160,15 @@ The follow test verifies some of the component logic around new todo creation an
 
     void OnAddingTodoHandler(Todo todo) => createdTodo = todo;
 
-    void Setup(IRazorTestContext context)
+    void Setup()
     {
-        jsRtMock = context.Services.AddMockJsRuntime();
+        jsRtMock = Services.AddMockJsRuntime();
     }
 
-    void OnFirstRenderInputFieldGetsFocus(IRazorTestContext context)
+    void OnFirstRenderInputFieldGetsFocus()
     {
         // Act
-        var cut = context.GetComponentUnderTest<TodoList>();
+        var cut = GetComponentUnderTest<TodoList>();
 
         // Assert that there is a call to document.body.focus.call with a single argument,
         // a reference to the input element.
@@ -176,10 +176,10 @@ The follow test verifies some of the component logic around new todo creation an
             .Arguments.Single().ShouldBeElementReferenceTo(cut.Find("input"));
     }
 
-    void AfterFirstRenderInputFieldDoesntGetFocusAfterRerenders(IRazorTestContext context)
+    void AfterFirstRenderInputFieldDoesntGetFocusAfterRerenders()
     {
         // Arrange
-        var cut = context.GetComponentUnderTest<TodoList>();
+        var cut = GetComponentUnderTest<TodoList>();
 
         // Act
         cut.Render(); // second render
@@ -191,10 +191,10 @@ The follow test verifies some of the component logic around new todo creation an
         jsRtMock.VerifyInvoke("document.body.focus.call", calledTimes: 1);
     }
 
-    void WhenAddTaskFormIsSubmittedWithNoTextOnAddingTodoIsNotCalled(IRazorTestContext context)
+    void WhenAddTaskFormIsSubmittedWithNoTextOnAddingTodoIsNotCalled()
     {
         // Arrange
-        var cut = context.GetComponentUnderTest<TodoList>();
+        var cut = GetComponentUnderTest<TodoList>();
 
         // Act - submit the empty form
         cut.Find("form").Submit();
@@ -203,11 +203,11 @@ The follow test verifies some of the component logic around new todo creation an
         Assert.Null(createdTodo);
     }
 
-    void WhenAddTaskFormIsSubmittedWithTextOnAddingTodoIsCalled(IRazorTestContext context)
+    void WhenAddTaskFormIsSubmittedWithTextOnAddingTodoIsCalled()
     {
         // Arrange - ensure createdTask is null
         createdTodo = null;
-        var cut = context.GetComponentUnderTest<TodoList>();
+        var cut = GetComponentUnderTest<TodoList>();
         var taskValue = "HELLO WORLD TASK";
 
         // Act - find input field and change its value, then submit the form

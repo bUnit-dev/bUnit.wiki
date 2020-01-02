@@ -5,7 +5,6 @@ Before you get started, make sure you have read the [Getting started](https://gi
 > **NOTE:** This feature is _EXPERIMENTAL_ and syntax and API will likely changed. Here are a few limitations to be aware of at the moment:
 >
 > - The xUnit test runner can detect and execute tests in Razor test components, but is not able to distinguish the individual `<Fixture>`'s from each other. They are all executed together, one at the time. The solution is planned, see the [related issue](https://github.com/egil/razor-components-testing-library/issues/4) for details.
-> - If you are using `Shouldly`, the overload resolution can end up picking the `ShouldBe()` extension method from `Shouldly` instead of the `ShouldBe()` extension method from this library, when we want to verify rendered HTML. This is not a problem in C# only tests, so I am currently investigating why the generated Razor C# code picks a different overload.
 > - Go to the [Contribute](https://github.com/egil/razor-components-testing-library/wiki/Contribute) page for info on how to provide feedback and suggestions.
 
 > **TIP:** Working with and asserting against the rendered component and its output is covered on the [Working with rendered components and fragments](https://github.com/egil/razor-components-testing-library/wiki/Working-with-rendered-components-and-fragments) page.
@@ -38,7 +37,7 @@ For example:
   </ComponentUnderTest>
 </Fixture>
 @code {
-  void Test1(IRazorTestContext context)
+  void Test1()
   {
     // assert and verification
   }
@@ -65,7 +64,8 @@ When you have a Razor test component created, its time to add test cases/fixture
 Lets look at what options we have by setting up an empty test case, first the code:
 
 ```cshtml
-<Fixture Setup="Setup"  @* Optional - method called first *@
+<Fixture Description="MyComponent renders as expected" @* Optional - description is shown in error message if test fails *@
+         Setup="Setup" @* Optional - method called first *@
          Test="Test1" @*  Optional - method called after Setup *@
          Tests="new Test[]{ Test2, Test3 }"> @*  Optional - methods are called after Test, one at the time *@
   <ComponentUnderTest>
@@ -81,45 +81,45 @@ Lets look at what options we have by setting up an empty test case, first the co
 @code {
   // Called first if present when added to the Setup parameter
   // on a <Fixture> component (can be named anything)
-  void Setup(IRazorTestContext context)
+  void Setup()
   {
     // Add services and do other setup work in this method.
-    context.Services.AddMockJsRuntime();
+    Services.AddMockJsRuntime();
   }
 
   // Called after Setup when added to the Test parameter to a
   // <Fixture> component (can be named anything)
-  void Test1(IRazorTestContext context)
+  void Test1()
   {
     // Renders a MyComponent component and assigns the result to
     // a cut variable. CUT is short for Component Under Test.
-    IRenderedComponent<MyComponent> cut = context.GetComponentUnderTest<MyComponent>();
+    IRenderedComponent<MyComponent> cut = GetComponentUnderTest<MyComponent>();
 
     // Renders the markup in the "first" fragment by calling GetFragment without an id.
-    IRenderedFragment firstFragment = context.GetFragment();
+    IRenderedFragment firstFragment = GetFragment();
 
     // Renders the markup in the "first" fragment by calling GetFragment with an id.
-    IRenderedFragment alsoFirstFragment = context.GetFragment("first");
+    IRenderedFragment alsoFirstFragment = GetFragment("first");
 
     // Both first fragments refers to the same instance.
     Assert.Equal(firstFragment, alsoFirstFragment);
 
     // Renders a MyOtherComponent component defined in the second fragment.
-    IRenderedComponent<MyOtherComponent> myOtherComponent = context.GetFragment<MyOtherComponent>("second");
+    IRenderedComponent<MyOtherComponent> myOtherComponent = GetFragment<MyOtherComponent>("second");
   }
 
   // Called after Test when added to the Tests parameter to a
   // <Fixture> component (can be named anything). Methods in
   // the Tests parameter is called in the order they are present in the
   // array.
-  void Test2(IRazorTestContext context)
+  void Test2()
   {
-    // do more testing on CUT, f1 and f2 by retriving them from the context.
+    // do more testing on CUT, f1 and f2 by retriving them.
   }
 
-  void Test3(IRazorTestContext context)
+  void Test3()
   {
-    // do more testing on CUT, f1 and f2 by retriving them from the context.
+    // do more testing on CUT, f1 and f2 by retriving them.
   }
 }
 ```
@@ -132,14 +132,15 @@ The code above works as follows:
   2. `Test`
   3. `Tests`, one at the time, in the order they appear in the array.
 
+- The `Description` parameter on the `<Fixture>` element is displayed in the test runners error window if the test fails.
 - It is inside child component `<ComponentUnderTest>` where you declare the component under test.
 - Any markup or component fragments that is needed for the test can be declared inside the optional `<Fragment>` components. The `Id` parameter is optional, and only needed if you have more than one.
 
-- To render and get the component under test or any of the fragments, use the `GetComponentUnderTest<TComponent>()` method on the `IRazorTestContext` object, where `TComponent` is the type of the component you have defined under the `<ComponentUnderTest>` element.
+- To render and get the component under test or any of the fragments, use the `GetComponentUnderTest<TComponent>()` method, where `TComponent` is the type of the component you have defined under the `<ComponentUnderTest>` element.
 
 - `GetFragment()` can be called both with and without a `TComponent`, e.g. if its just markup defined in it. If an `id` is not provided to the `GetFragment` method, the first declared `<Fragment>` is returned.
 
-- Inside the `Test` methods you can do all the things you can in C#-based tests, e.g. assert against the CUT. The only difference is that some methods such as `TakeSnapshot()` is not available on the local scope, but through the `IRazorTestContext` object passed to each Test method.
+- Inside the `Test` methods you can do all the things you can in C#-based tests, e.g. assert against the CUT.
 
 To learn more about rendering components in Razor-based tests, including more details on the `<Fixture>` component, see the [Razor-based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing) page.
 

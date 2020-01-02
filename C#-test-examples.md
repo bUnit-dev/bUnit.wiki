@@ -59,7 +59,7 @@ public class CounterTest : ComponentTestFixture
 
         // Here we use the HTML diffing library to assert that the rendered HTML
         // from CUT is semantically the same as the expected HTML string above.
-        cut.ShouldBe(expectedHtml);
+        cut.MarkupMatches(expectedHtml);
     }
 
     [Fact]
@@ -168,7 +168,7 @@ public class AsideTest : ComponentTestFixture
         );
 
         // Assert - verify that the rendered HTML from the Aside component matches the expected output.
-        cut.ShouldBe($@"<aside class=""{cssClass}""><header>{header}</header></aside>");
+        cut.MarkupMatches($@"<aside class=""{cssClass}""><header>{header}</header></aside>");
     }
 }
 ```
@@ -200,7 +200,7 @@ Sometimes we want to test what happens when a component is re-rendered, possible
             .ShouldBeAddition("<header>HEADER</header>");
 
         // Arrange - Create a snapshot of the current rendered HTML for later comparisons
-        cut.TakeSnapshot();
+        cut.SaveSnapshot();
 
         // Act - Set the Header parameter to null again and re-render
         cut.SetParametersAndRender((nameof(Aside.Header), null));
@@ -248,7 +248,7 @@ public class AsideTest : ComponentTestFixture
         );
 
         // Assert - verify that the rendered HTML from the Aside component matches the expected output.
-        cut.ShouldBe($@"<aside>{content}</aside>");
+        cut.MarkupMatches($@"<aside>{content}</aside>");
     }
 
     [Fact(DisplayName = "Aside should render a child component correctly")]
@@ -276,7 +276,7 @@ public class AsideTest : ComponentTestFixture
         );
 
         // Assert - verify that the rendered HTML from the Aside component matches the expected output.
-        cut.ShouldBe($@"<aside>
+        cut.MarkupMatches($@"<aside>
                             <header>{outerAsideHeader}</header>
                             <aside>
                                 <header>{nestedAsideHeader}</header>
@@ -461,7 +461,7 @@ public class WikiSearchTest : ComponentTestFixture
         // Assert
         // Check that the components initial HTML is as expected
         // and that the mock was called with the expected JS identifier and arguments.
-        cut.ShouldBe("<p></p>");
+        cut.MarkupMatches("<p></p>");
         jsMock.VerifyInvoke("queryWiki").Arguments.Single().ShouldBe("blazor");
     }
 
@@ -597,7 +597,7 @@ public class FetchDataTest : ComponentTestFixture
         var initialExpectedHtml = @"<h1>Weather forecast</h1>
                                     <p>This component demonstrates fetching data from a service.</p>
                                     <p><em>Loading...</em></p>";
-        cut.ShouldBe(initialExpectedHtml);
+        cut.MarkupMatches(initialExpectedHtml);
     }
 
     [Fact(DisplayName = "After data loads it is displayed in a ForecastTable component")]

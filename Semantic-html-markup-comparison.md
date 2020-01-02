@@ -94,7 +94,7 @@ There are the customization options you have available to you:
 
 # Verifying output from components
 
-To verify the rendered output of a component (i.e. in the from of a `IRenderedFragment`), we have the various `ShouldBe()` methods we can use.
+To verify the rendered output of a component (i.e. in the from of a `IRenderedFragment`), we have the various `MarkupMatches()` methods we can use.
 
 If for example we have a component, `<Heading>`, that renders the following markup:
 
@@ -123,7 +123,7 @@ public void InitialHtmlIsCorrect()
 
     // Here we use the HTML diffing library to assert that the rendered HTML
     // from CUT is semantically the same as the expected HTML string above.
-    cut.ShouldBe(expectedHtml);
+    cut.MarkupMatches(expectedHtml);
 }
 ```
 
@@ -150,7 +150,7 @@ In a Razor based test, the example looks like this:
 
     // Here we use the HTML diffing library to assert that the rendered HTML
     // from CUT is semantically the same as the expected HTML string above.
-    cut.ShouldBe(expectedHtml);
+    cut.MarkupMatches(expectedHtml);
   }
 }
 ```
@@ -176,8 +176,9 @@ In a Snapshot test, the example looks like this:
 This section is coming soon. For now, see examples on the [C# test examples](https://github.com/egil/razor-components-testing-library/wiki/C%23-test-examples) page where the methods are demonstrated. Look for examples using these methods:
 
 - `CompareTo`
+- `MarkupMatches`
 - `GetChangesSinceFirstRender`
-- `TakeSnapshot` and `GetChangesSinceSnapshot`
+- `SaveSnapshot` and `GetChangesSinceSnapshot`
 - `ShouldHaveSingleTextChange`
 - `ShouldHaveSingleChange`
 - `ShouldBeAddition`
