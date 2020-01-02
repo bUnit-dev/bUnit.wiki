@@ -1,7 +1,7 @@
 To create a project for testing you Blazor components, first install the [Razor Components Testing Project Template](https://www.nuget.org/packages/Razor.Components.Testing.Library.Template/) from NuGet, using this command:
 
 ```
-dotnet new --install Razor.Components.Testing.Library.Template::1.0.0-beta-4
+dotnet new --install Razor.Components.Testing.Library.Template::1.0.0-beta-4-1
 ```
 
 Then to create a new project, use the following command:
