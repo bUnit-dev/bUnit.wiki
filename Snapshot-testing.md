@@ -30,12 +30,12 @@ For example:
 @inherits TestComponentBase
 
 <SnapshotTest Description="Test 1">
-  <TestInput>...</<TestInput>
+  <TestInput>...</TestInput>
   <ExpectedOutput>...</ExpectedOutput>
 </SnapshotTest>
 
 <SnapshotTest Description="Test 2">
-  <TestInput>...</<TestInput>
+  <TestInput>...</TestInput>
   <ExpectedOutput>...</ExpectedOutput>
 </SnapshotTest>
 ```
