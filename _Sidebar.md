@@ -11,6 +11,6 @@
 &#8226; [Mocking JsRuntime](https://github.com/egil/razor-components-testing-library/wiki/Mocking-JsRuntime)
 
 ---
-
+&#8226; [Tutorials and Presentations](https://github.com/egil/razor-components-testing-library/wiki/Tutorials-and-Presentations)  
 &#8226; [References](https://github.com/egil/razor-components-testing-library/wiki/References)  
 &#8226; [Contribute](https://github.com/egil/razor-components-testing-library/wiki/Contribute)
