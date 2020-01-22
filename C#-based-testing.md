@@ -165,7 +165,7 @@ When testing components that require services to be injected into them, i.e. `@i
 
 This is done via the `ITestContext.Services` property. Once a component has been rendered, no more services can be added to the service collection.
 
-If for example we want to render the with a dependency on an `IMyService`, we first have to call one of the `AddService` methods on the service collection and register it. All the normal `AddService` `ServiceCollection` overloads are available.
+If for example we want to render the with a dependency on an `IMyService`, we first have to call one of the `AddSingleton` methods on the service collection and register it. All the normal `AddSingleton` `ServiceCollection` overloads are available.
 
 In the case if a `IJsRuntime` dependency, we can however use the built-in [Mock JsRuntime](https://github.com/egil/razor-components-testing-library/wiki/Mocking-JsRuntime). For example:
 
@@ -176,7 +176,7 @@ public class ComponentTest : ComponentTestFixture // implements the ITestContext
   public void Test1()
   {
     // Add an custom service to the services collection
-    Services.AddService<IMyService>(new MyService());
+    Services.AddSingleton<IMyService>(new MyService());
 
     // Add the Mock JsRuntime service
     Services.AddMockJsRuntime();

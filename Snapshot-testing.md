@@ -46,7 +46,8 @@ All you need to define a snapshot test case is the `<SnapshotTest>` component ad
 
 ```cshtml
 <SnapshotTest Description="Helpful description of the test case - displayed if test fails"
-              Setup="() => Services.AddMockJsRuntime()">
+              Setup="() => Services.AddMockJsRuntime()"
+              SetupAsync="() => Task.CompletedTask">
     <TestInput><!-- Declare your test input here, e.g. one or more components --></TestInput>
     <ExpectedOutput><!-- Declare your expected output here --></ExpectedOutput>
 </SnapshotTest>
@@ -54,7 +55,7 @@ All you need to define a snapshot test case is the `<SnapshotTest>` component ad
 
 You can add as many `<SnapshotTest>` components to a test component as you want. Each `<SnapshotTest>` component will go through this life cycle:
 
-1. Call the `Setup` method, if specified. Use the `Setup` method to e.g. configure services, like registering a mock `IJsRuntime`.
+1. Call the `Setup` and `SetupAsync` methods, if specified. Use the `Setup`/`SetupAsync` method to e.g. configure services, like registering a mock `IJsRuntime`.
 2. Render the child content of the `<TestInput>` component and capture its output.
 3. Render the child content of the `<ExpectedOutput>` component and capture its output.
 4. Verify that the two outputs are equal. If they are not, the test will fail with an `HtmlEqualException`.
@@ -73,7 +74,8 @@ The following example shows how to test the the [TodoList.razor](../sample/src/P
 @inherits TestComponentBase
 
 <SnapshotTest Description="A todolist with one todo added should render correctly"
-              Setup="() => Services.AddMockJsRuntime()">
+              Setup="() => Services.AddMockJsRuntime()"
+              SetupAsync="() => Task.CompletedTask">
     <TestInput>
         <TodoList Label="My label" Items=@(new Todo[]{ new Todo{ Id=42, Text="Check out this new thing called Blazor" } })>
             <ItemsTemplate Context="todo">

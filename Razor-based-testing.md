@@ -68,8 +68,11 @@ Lets look at what options we have by setting up an empty test case, first the co
 ```cshtml
 <Fixture Description="MyComponent renders as expected" @* Optional - description is shown in error message if test fails *@
          Setup="Setup" @* Optional - method called first *@
-         Test="Test1" @*  Optional - method called after Setup *@
-         Tests="new Test[]{ Test2, Test3 }"> @*  Optional - methods are called after Test, one at the time *@
+         SetupAsync="SetupAsync" @* Optional - method called after Setup *@
+         Test="Test1" @*  Optional - method called after Setup/SetupAsync *@
+         TestAsync="Test1Async" @*  Optional - method called after Test *@
+         Tests="new Action[]{ Test2, Test3 }"> @*  Optional - methods are called after Test/TestAsync, one at the time *@
+         TestsAsync="new Func<Task>[]{ Test2Async, Test3Async }"> @*  Optional - methods are called after Tests, one at the time *@
   <ComponentUnderTest>
     <MyComponent />
   </ComponentUnderTest>
@@ -88,6 +91,10 @@ Lets look at what options we have by setting up an empty test case, first the co
     // Add services and do other setup work in this method.
     Services.AddMockJsRuntime();
   }
+
+  // Called after Setup if present when added to the Setup parameter
+  // on a <Fixture> component (can be named anything)
+  Task SetupAsync() => Task.CompletedTask;
 
   // Called after Setup when added to the Test parameter to a
   // <Fixture> component (can be named anything)
@@ -110,6 +117,8 @@ Lets look at what options we have by setting up an empty test case, first the co
     IRenderedComponent<MyOtherComponent> myOtherComponent = GetFragment<MyOtherComponent>("second");
   }
 
+  Task Test1Async() => Task.CompletedTask;
+
   // Called after Test when added to the Tests parameter to a
   // <Fixture> component (can be named anything). Methods in
   // the Tests parameter is called in the order they are present in the
@@ -123,6 +132,10 @@ Lets look at what options we have by setting up an empty test case, first the co
   {
     // do more testing on CUT, f1 and f2 by retriving them.
   }
+
+  Task Test2Async() => Task.CompletedTask;
+
+  Task Test3Async() => Task.CompletedTask;
 }
 ```
 
@@ -131,8 +144,11 @@ The code above works as follows:
 - All the `<Fixture>` components defined in the test component is found by the `TestComponentBase`'s test method. For each `Fixture`, it calls the related methods in the following order (if they are present):
 
   1. `Setup`
-  2. `Test`
-  3. `Tests`, one at the time, in the order they appear in the array.
+  2. `SetupAsync`
+  3. `Test`
+  4. `TestAsync`
+  5. `Tests`, one at the time, in the order they appear in the array.
+  6. `TestsAsync`, one at the time, in the order they appear in the array.
 
 - The `Description` parameter on the `<Fixture>` element is displayed in the test runners error window if the test fails.
 - It is inside child component `<ComponentUnderTest>` where you declare the component under test.
@@ -142,7 +158,7 @@ The code above works as follows:
 
 - `GetFragment()` can be called both with and without a `TComponent`, e.g. if its just markup defined in it. If an `id` is not provided to the `GetFragment` method, the first declared `<Fragment>` is returned.
 
-- Inside the `Test` methods you can do all the things you can in C#-based tests, e.g. assert against the CUT.
+- Inside the test methods you can do all the things you can in C#-based tests, e.g. assert against the CUT.
 
 To learn more about rendering components in Razor-based tests, including more details on the `<Fixture>` component, see the [Razor-based testing](https://github.com/egil/razor-components-testing-library/wiki/Razor-based-testing) page.
 

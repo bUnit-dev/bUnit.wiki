@@ -588,7 +588,7 @@ public class FetchDataTest : ComponentTestFixture
     public void Test001()
     {
         // Arrange - add the mock forecast service
-        Services.AddService<IWeatherForecastService, MockForecastService>();
+        Services.AddSingleton<IWeatherForecastService, MockForecastService>();
 
         // Act - render the FetchData component
         var cut = RenderComponent<FetchData>();
@@ -606,7 +606,7 @@ public class FetchDataTest : ComponentTestFixture
         // Setup the mock forecast service
         var forecasts = new[] { new WeatherForecast { Date = DateTime.Now, Summary = "Testy", TemperatureC = 42 } };
         var mockForecastService = new MockForecastService();
-        Services.AddService<IWeatherForecastService>(mockForecastService);
+        Services.AddSingleton<IWeatherForecastService>(mockForecastService);
 
         // Arrange - render the FetchData component
         var cut = RenderComponent<FetchData>();
@@ -627,7 +627,7 @@ public class FetchDataTest : ComponentTestFixture
 }
 ```
 
-- In `Test001` we use the `Services.AddService` method to register the dependency and the performs a regular "initial render" verification.
+- In `Test001` we use the `Services.AddSingleton` method to register the dependency and the performs a regular "initial render" verification.
 
 - `Test002` creates a new instance of the mock service and registers that with the the service provider. It then renders the CUT and uses `WaitForNextRender` to pass the test data to the mock services task, which then completes and the CUT gets the data.
 

@@ -56,9 +56,9 @@ This example shows how [ThemedButton.razor](../sample/src/Components/ThemedButto
 Lets look at a more complex example, a test of the [TodoList.razor](../sample/src/Pages/TodoList.razor) component:
 
 ```cshtml
-<Fixture Setup="ctx => ctx.Services.AddMockJsRuntime()"
+<Fixture Setup="() => Services.AddMockJsRuntime()"
          Test="EmptyTodoList"
-         Tests="new Test[]{ SettingLabel, TaskListRendersItemsUsingItemTemplate }">
+         Tests="new Action[]{ SettingLabel, TaskListRendersItemsUsingItemTemplate }">
     <ComponentUnderTest>
         <TodoList>
             <ItemsTemplate>
@@ -132,10 +132,10 @@ A few things worth noting here:
 
 - The `Fixture` methods are called in this order:
 
-  1.  `Setup` (inline)
-  2.  `EmptyTodoList`
-  3.  `SettingLabel`
-  4.  `TaskListRendersItemsUsingItemTemplate`
+  1. `Setup` (inline)
+  2. `EmptyTodoList`
+  3. `SettingLabel`
+  4. `TaskListRendersItemsUsingItemTemplate`
 
 - The CUT is only initialized once, the first time `GetComponentUnderTest<TodoList>()` is called. Subsequent calls return the same instance.
 
@@ -143,7 +143,7 @@ The follow test verifies some of the component logic around new todo creation an
 
 ```cshtml
 <Fixture Setup="Setup"
-         Tests="new Test[]{ OnFirstRenderInputFieldGetsFocus,
+         Tests="new Action[]{ OnFirstRenderInputFieldGetsFocus,
                 AfterFirstRenderInputFieldDoesntGetFocusAfterRerenders,
                 WhenAddTaskFormIsSubmittedWithNoTextOnAddingTodoIsNotCalled }">
     <ComponentUnderTest>

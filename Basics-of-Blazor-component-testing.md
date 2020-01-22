@@ -18,7 +18,7 @@ For _C# based tests_ and _Razor based tests_, we have the following concepts to 
 
 And the following concepts to help us access the rendered markup and component:
 
-- `IRenderedFragment` is returned when a fragment is rendered. It has query methods (`Find` and `FindAll`) for querying the rendered markup using CSS selectors. It also provides access to the raw markup via the `GetMarkup` method and to a DOM tree representation of the rendered markup via the `GetNodes` method. The library also provides extension methods attached to `elements` in the DOM tree, that allow you to trigger attached Razor event handlers, e.g. an `@onclick` event handler on a `<button @onclick="...">`.
+- `IRenderedFragment` is returned when a fragment is rendered. It has query methods (`Find` and `FindAll`) for querying the rendered markup using CSS selectors. It also provides access to the raw markup via the `Markup` property and to a DOM tree representation of the rendered markup via the `Nodes` property. The library also provides extension methods attached to `elements` in the DOM tree, that allow you to trigger attached Razor event handlers, e.g. an `@onclick` event handler on a `<button @onclick="...">`.
 
   _NOTE:_ The DOM tree implementation is provided by the [AngleSharp](https://anglesharp.github.io/) library, which provides a full HTML5 compatible implementation of DOM APIs. That means you can use all the DOM APIs you know from the browser to inspect the rendered nodes.
 
