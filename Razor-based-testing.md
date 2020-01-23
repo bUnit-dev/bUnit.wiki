@@ -48,10 +48,12 @@ You will also need to import a few namespaces to make asserting and mocking poss
 
 ```cshtml
 @using Microsoft.AspNetCore.Components.Web
+@using Microsoft.Extensions.DependencyInjection
 @using Egil.RazorComponents.Testing
 @using Egil.RazorComponents.Testing.Diffing
 @using Egil.RazorComponents.Testing.Asserting
 @using Egil.RazorComponents.Testing.EventDispatchExtensions
+@using Egil.RazorComponents.Testing.Mocking.JSInterop
 @using Xunit
 ```
 
