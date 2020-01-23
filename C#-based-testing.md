@@ -26,9 +26,13 @@ Before you get started, make sure you have read the [Getting started](https://gi
 All test classes are expected to inherit from `ComponentTestFixture`, which implements the `ITestContext` interface. The example below includes the needed using statements as well:
 
 ```csharp
+using System;
 using Egil.RazorComponents.Testing;
+using Egil.RazorComponents.Testing.Diffing;
 using Egil.RazorComponents.Testing.Asserting;
+using Egil.RazorComponents.Testing.Mocking.JSInterop;
 using Egil.RazorComponents.Testing.EventDispatchExtensions;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 public class MyComponentTest : ComponentTestFixture
