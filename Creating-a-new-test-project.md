@@ -1,7 +1,7 @@
 To create a project for testing you Blazor components, first install the [Razor Components Testing Project Template](https://www.nuget.org/packages/Razor.Components.Testing.Library.Template/) from NuGet, using this command:
 
 ```
-dotnet new --install Razor.Components.Testing.Library.Template::1.0.0-beta-5
+dotnet new --install Razor.Components.Testing.Library.Template::1.0.0-beta-5.1
 ```
 
 Then to create a new project, use the following command:
@@ -27,7 +27,7 @@ If you do not want to use the Blazor test project template, you can create an em
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components" Version="3.1.0" />
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="3.1.0" />
-    <PackageReference Include="Razor.Components.Testing.Library" Version="1.0.0-beta-5" />
+    <PackageReference Include="Razor.Components.Testing.Library" Version="1.0.0-beta-5.1" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.4.0" />
     <PackageReference Include="xunit" Version="2.4.1" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.4.1">
